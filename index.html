@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — P Wetsah</title>
+
+  <!-- =====================================================
+       FONTS
+       Using Cormorant Garamond (elegant serif display font)
+       paired with DM Sans (clean, professional body font)
+  ====================================================== -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* =====================================================
+       CSS CUSTOM PROPERTIES (Design Tokens)
+       Centralised values for easy theming & consistency
+    ====================================================== */
+    :root {
+      --white:       #ffffff;
+      --off-white:   #f7f5f2;
+      --light-gray:  #ede9e4;
+      --mid-gray:    #b0a99f;
+      --dark-gray:   #4a4540;
+      --ink:         #1a1714;
+      --accent:      #c8843a;       /* warm amber — a confident, warm accent */
+      --accent-soft: #f3e8d8;
+      --line:        #e2ddd8;
+
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --sans:   'DM Sans', sans-serif;
+
+      --max-w: 1080px;
+      --section-gap: 100px;
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ====================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--white);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================
+       UTILITY CLASSES
+    ====================================================== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Subtle reveal animation applied to each section */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section label (e.g. "01 — About") */
+    .section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    /* Large serif section heading */
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+
+    /* Thin horizontal rule used as a decorative divider */
+    .rule {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: var(--section-gap) 0;
+    }
+
+    /* =====================================================
+       NAVIGATION BAR
+       Fixed top bar with name on left, links on right
+    ====================================================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo / name in the nav */
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--dark-gray);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    /* Underline that slides in on hover */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* =====================================================
+       HERO SECTION
+       Full-viewport introduction with name, title, and CTA
+    ====================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px; /* offset for fixed nav */
+      background-color: var(--off-white);
+      /* Subtle noise texture for visual depth */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 40px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 5px 14px;
+      margin-bottom: 28px;
+      border-radius: 2px;
+    }
+
+    /* Giant name using display serif */
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--dark-gray);
+      max-width: 400px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+    /* Right-side decorative card in hero */
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    }
+
+    .hero-card-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 24px;
+    }
+
+    /* Quick-fact rows inside the hero card */
+    .hero-fact {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-fact:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .hero-fact-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .hero-fact-key {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+    }
+
+    .hero-fact-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* =====================================================
+       ABOUT SECTION
+    ====================================================== */
+    #about {
+      padding: var(--section-gap) 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-left {
+      position: sticky; /* keeps left col in view while right scrolls */
+      top: 100px;
+    }
+
+    /* Decorative accent line beside the heading */
+    .about-left .section-heading::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .about-body p {
+      font-size: 1.05rem;
+      color: var(--dark-gray);
+      margin-bottom: 20px;
+      line-height: 1.85;
+    }
+
+    .about-body p:first-child {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       SKILLS SECTION
+    ====================================================== */
+    #skills {
+      padding: var(--section-gap) 0;
+      background: var(--off-white);
+    }
+
+    .skills-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 60px;
+    }
+
+    /* Skills split into category groups */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .skill-group {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 32px;
+      transition: box-shadow 0.3s;
+    }
+    .skill-group:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+    }
+
+    .skill-group-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    /* Individual pill badges for each skill */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 13px;
+      font-weight: 400;
+      padding: 6px 14px;
+      background: var(--off-white);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--dark-gray);
+      letter-spacing: 0.02em;
+    }
+
+    /* =====================================================
+       PROJECTS SECTION
+    ====================================================== */
+    #projects {
+      padding: var(--section-gap) 0;
+    }
+
+    .projects-header {
+      margin-bottom: 60px;
+    }
+
+    /* Card grid — 2 columns */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.09);
+    }
+
+    /* Coloured banner at top of each card */
+    .project-banner {
+      height: 6px;
+      background: var(--accent);
+    }
+
+    /* Alternate accent colours for visual variety */
+    .project-card:nth-child(2) .project-banner { background: #6b8e9f; }
+    .project-card:nth-child(3) .project-banner { background: #7a9e7e; }
+    .project-card:nth-child(4) .project-banner { background: #9e7a7a; }
+
+    .project-body {
+      padding: 32px;
+      flex: 1;
+    }
+
+    .project-type {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--dark-gray);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    /* Tech tags within a project card */
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 2px;
+      font-weight: 500;
+    }
+
+    /* =====================================================
+       CONTACT SECTION
+    ====================================================== */
+    #contact {
+      padding: var(--section-gap) 0;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    #contact .section-label { color: var(--accent); }
+
+    #contact .section-heading { color: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-size: 1rem;
+      color: var(--mid-gray);
+      line-height: 1.85;
+      margin-bottom: 40px;
+    }
+
+    /* Individual contact detail row */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-key {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+    }
+
+    .contact-value {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    /* Simple contact form on the right */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+
+    .form-submit {
+      align-self: flex-start;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 2px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      padding: 28px 40px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    footer span { color: var(--accent); }
+
+    /* =====================================================
+       RESPONSIVE — MOBILE BREAKPOINT (≤768px)
+    ====================================================== */
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      .nav-inner { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+
+      /* Stack hero columns vertically */
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 40px;
+      }
+
+      .about-grid        { grid-template-columns: 1fr; gap: 40px; }
+      .about-left        { position: static; }
+      .skills-grid       { grid-template-columns: 1fr; }
+      .projects-grid     { grid-template-columns: 1fr; }
+      .contact-grid      { grid-template-columns: 1fr; gap: 48px; }
+      .skills-header     { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================
+       NAVIGATION BAR
+  ====================================================== -->
+  <nav aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">P Wetsah</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================
+       HERO SECTION
+       First impression — name, title, and a quick-facts card
+  ====================================================== -->
+  <section id="hero">
+    <div class="hero-inner">
+
+      <!-- Left: Intro text -->
+      <div class="hero-text reveal">
+        <div class="hero-tag">Available for Opportunities</div>
+        <h1 class="hero-name">Hello, I'm<br><em>P Wetsah.</em></h1>
+        <p class="hero-subtitle">
+          A B.Tech Computer Science graduate with a passion for building
+          clean software and thoughtful design — based in Kohima, Nagaland.
+        </p>
+        <a href="#contact" class="hero-cta">Get in Touch</a>
+      </div>
+
+      <!-- Right: Quick-facts card -->
+      <div class="hero-card reveal" style="transition-delay:0.15s">
+        <p class="hero-card-label">Quick Facts</p>
+
+        <!-- Degree fact -->
+        <div class="hero-fact">
+          <div class="hero-fact-icon">🎓</div>
+          <div>
+            <div class="hero-fact-key">Education</div>
+            <div class="hero-fact-value">B.Tech Computer Science — RIST, Meghalaya</div>
+          </div>
+        </div>
+
+        <!-- Location fact -->
+        <div class="hero-fact">
+          <div class="hero-fact-icon">📍</div>
+          <div>
+            <div class="hero-fact-key">Location</div>
+            <div class="hero-fact-value">Kohima, Nagaland, India</div>
+          </div>
+        </div>
+
+        <!-- Role preference fact -->
+        <div class="hero-fact">
+          <div class="hero-fact-icon">💼</div>
+          <div>
+            <div class="hero-fact-key">Seeking</div>
+            <div class="hero-fact-value">First opportunity in Tech or Design</div>
+          </div>
+        </div>
+
+        <!-- Interests fact -->
+        <div class="hero-fact">
+          <div class="hero-fact-icon">🎵</div>
+          <div>
+            <div class="hero-fact-key">Interests</div>
+            <div class="hero-fact-value">Programming · Graphic Design · Music</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ABOUT SECTION
+       Personal bio with a sticky label column
+  ====================================================== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid reveal">
+
+        <!-- Sticky left label -->
+        <div class="about-left">
+          <p class="section-label">01 — About</p>
+          <h2 class="section-heading">Who I Am</h2>
+        </div>
+
+        <!-- Main bio text -->
+        <div class="about-body">
+          <p>
+            I'm a fresh Computer Science graduate with a genuine curiosity for how things
+            are built — whether that's a well-structured program, a polished user interface,
+            or a compelling visual identity.
+          </p>
+          <p>
+            During my time at RIST in Meghalaya, I worked across software development,
+            design tooling, and practical projects that pushed me to learn fast and think
+            independently. I enjoy the intersection of logic and aesthetics — writing code
+            that works, and designing experiences that feel right.
+          </p>
+          <p>
+            Outside of screens, I'm drawn to music — particularly ambient and electronic
+            sounds — and I find that the same attention to detail I bring to design shows
+            up in how I listen and think creatively.
+          </p>
+          <p>
+            I'm currently based in Kohima, Nagaland, and actively looking for my first
+            professional role where I can contribute meaningfully, learn rapidly, and grow
+            within a team.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- =====================================================
+       SKILLS SECTION
+       Grouped into three categories for clarity
+  ====================================================== -->
+  <section id="skills">
+    <div class="container">
+
+      <div class="skills-header reveal">
+        <div>
+          <p class="section-label">02 — Skills</p>
+          <h2 class="section-heading">What I Work With</h2>
+        </div>
+      </div>
+
+      <!-- Three skill group cards -->
+      <div class="skills-grid">
+
+        <!-- Programming Languages group -->
+        <div class="skill-group reveal" style="transition-delay:0.05s">
+          <p class="skill-group-title">Programming</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+          </div>
+        </div>
+
+        <!-- Design Tools group -->
+        <div class="skill-group reveal" style="transition-delay:0.1s">
+          <p class="skill-group-title">Design & Tools</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Adobe Photoshop</span>
+            <span class="skill-tag">MS Office</span>
+            <span class="skill-tag">WordPress</span>
+            <span class="skill-tag">UI/UX</span>
+          </div>
+        </div>
+
+        <!-- Soft skills / General group -->
+        <div class="skill-group reveal" style="transition-delay:0.15s">
+          <p class="skill-group-title">General</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Attention to Detail</span>
+            <span class="skill-tag">Quick Learner</span>
+            <span class="skill-tag">Team Collaboration</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- =====================================================
+       PROJECTS SECTION
+       Showcase of key personal/academic projects
+  ====================================================== -->
+  <section id="projects">
+    <div class="container">
+
+      <div class="projects-header reveal">
+        <p class="section-label">03 — Projects</p>
+        <h2 class="section-heading">Selected Work</h2>
+      </div>
+
+      <!-- 2-column project card grid -->
+      <div class="projects-grid">
+
+        <!-- Project 1: PharmaCare -->
+        <div class="project-card reveal" style="transition-delay:0.05s">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <p class="project-type">Desktop Application</p>
+            <h3 class="project-title">PharmaCare</h3>
+            <p class="project-desc">
+              A full-featured pharmacy management system with role-based access control,
+              stock management, sales tracking, Indian payment methods, and a polished
+              Windows Forms UI. Built to handle real-world pharmacy workflows end-to-end.
+            </p>
+            <div class="project-stack">
+              <span class="stack-tag">C#</span>
+              <span class="stack-tag">.NET 10</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">Windows Forms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Portfolio Website -->
+        <div class="project-card reveal" style="transition-delay:0.1s">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <p class="project-type">Web Design</p>
+            <h3 class="project-title">Personal Portfolio</h3>
+            <p class="project-desc">
+              Designed and developed a personal portfolio website from scratch, iterating
+              through multiple visual directions before landing on a clean, professional
+              aesthetic. Built with semantic HTML, CSS, and hosted via WordPress.com.
+            </p>
+            <div class="project-stack">
+              <span class="stack-tag">HTML</span>
+              <span class="stack-tag">CSS</span>
+              <span class="stack-tag">WordPress</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Python User Registration -->
+        <div class="project-card reveal" style="transition-delay:0.15s">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <p class="project-type">Command-Line Tool</p>
+            <h3 class="project-title">User Registration CLI</h3>
+            <p class="project-desc">
+              A Python command-line application for user registration with input validation,
+              file persistence, and full documentation. Focused on clean architecture and
+              robust error handling.
+            </p>
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">File I/O</span>
+              <span class="stack-tag">CLI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Tampermonkey Userscript -->
+        <div class="project-card reveal" style="transition-delay:0.2s">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <p class="project-type">Browser Extension / Scripting</p>
+            <h3 class="project-title">Spotify Canvas Override</h3>
+            <p class="project-desc">
+              A Tampermonkey userscript that injects a looping YouTube iframe to replace
+              Spotify's Canvas feature in Microsoft Edge — demonstrating DOM manipulation
+              and creative browser scripting.
+            </p>
+            <div class="project-stack">
+              <span class="stack-tag">JavaScript</span>
+              <span class="stack-tag">Tampermonkey</span>
+              <span class="stack-tag">DOM</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" style="margin-bottom: 0;" />
+
+  <!-- =====================================================
+       CONTACT SECTION
+       Dark background for visual contrast at the end of page
+  ====================================================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Details -->
+        <div class="reveal">
+          <p class="section-label">04 — Contact</p>
+          <h2 class="section-heading">Let's Connect</h2>
+          <p class="contact-intro">
+            I'm actively seeking my first role in tech or design. If you have an
+            opportunity, a project, or just want to say hello — my inbox is open.
+          </p>
+
+          <!-- Location -->
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-key">Location</div>
+              <div class="contact-value">Kohima, Nagaland, India</div>
+            </div>
+          </div>
+
+          <!-- Email — replace with your actual email -->
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-key">Email</div>
+              <div class="contact-value">wetsahnaga13@gmail.com</div>
+            </div>
+          </div>
+
+          <!-- GitHub — replace with actual handle -->
+          <div class="contact-item">
+            <div class="contact-icon">💻</div>
+            <div>
+              <div class="contact-key">GitHub</div>
+              <div class="contact-value">github.com/yourusername</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Simple contact form -->
+        <div class="reveal" style="transition-delay:0.1s">
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="Jane Doe" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="jane@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell me about your opportunity or project..." required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Send Message</button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer>
+    <p>© 2025 <span>P Wetsah</span> — Designed & built with care.</p>
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT
+       1. Intersection Observer for scroll-reveal animation
+       2. Contact form submission handler
+  ====================================================== -->
+  <script>
+    // -------------------------------------------------
+    // SCROLL REVEAL
+    // Watches .reveal elements; adds .visible class when
+    // they enter the viewport, triggering the CSS fade-up
+    // -------------------------------------------------
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Stop observing once revealed — no need to toggle
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 } // trigger when 12% of element is visible
+    );
+
+    // Observe all elements with the 'reveal' class
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // -------------------------------------------------
+    // CONTACT FORM HANDLER
+    // Prevents default page reload and shows a thank-you
+    // alert. Replace this with a real form backend later.
+    // -------------------------------------------------
+    function handleSubmit(event) {
+      event.preventDefault(); // stop browser from reloading page
+      const name = document.getElementById('name').value;
+      alert(`Thank you, ${name}! Your message has been received. I'll get back to you soon.`);
+      event.target.reset(); // clear form fields after submission
+    }
+  </script>
+
+</body>
+</html>
